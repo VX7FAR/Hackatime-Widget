@@ -1,7 +1,8 @@
 import http.client
 import json
+import datetime
 
-def get_Data_from_hackatime(to_fetch: str, start_time: str, end_time: str):
+def get_Data_from_hackatime(to_fetch: str, start_time: str, end_time: str = ""):
     fetch_path = ""
     api = open("api.txt", "r").readline()
     
@@ -12,6 +13,8 @@ def get_Data_from_hackatime(to_fetch: str, start_time: str, end_time: str):
             print("USER DATA PROVIED")
 
         case "summary":
+            if end_time == "":
+                end_time = start_time
             fetch_path = f"/api/hackatime/v1/users/current/summaries?start={start_time}&end={end_time}"
             print("SUMMARIES ADDED")
 
@@ -42,3 +45,6 @@ def get_Data_from_hackatime(to_fetch: str, start_time: str, end_time: str):
     conn.close()
 
     return fetched_data
+
+def fetch_today_date():
+    return datetime.datetime.utcnow().isoformat()[0:10]
