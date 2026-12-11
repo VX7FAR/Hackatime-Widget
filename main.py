@@ -1,18 +1,11 @@
-import http.client
+import json
+import data_n_conn
+import datetime
 
-conn = http.client.HTTPSConnection("hackatime.hackclub.com")
+#                           Prints data
+hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", "2026-12-12", "2026-12-12")
+with open("Stats.json", "w") as file:
+    json.dump(hackatime_Data, file, indent=4)
 
-headers = {
-  "Authorization": "Bearer "
-}
-
-conn.request(
-    "GET",
-    "/api/hackatime/v1/users/%7Bid%7D?api_key=YOUR_SECRET_TOKEN",
-    headers=headers,
-)
-
-response = conn.getresponse()
-print(response.read().decode())
-
-conn.close()
+# today_Date = datetime.datetime.now().isoformat()[0:10]
+# print(today_Date)
