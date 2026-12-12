@@ -2,29 +2,39 @@ import http.client
 import json
 import datetime
 
-def get_Data_from_hackatime(to_fetch: str, start_time: str, end_time: str = ""):
+username = "VEX7FAR"
+
+def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
     api = open("api.txt", "r").readline()
     
 
     match to_fetch:
         case "user_data":
-            fetch_path = "/api/hackatime/v1/users/current"
+            fetch_path = f"/api/hackatime/v1/users/{username}"
             print("USER DATA PROVIED")
 
+        case "detailed_stats":
+            fetch_path = f"/api/v1/users/{username}/stats"
+            print("DETAILED STATS FETCHED")
+
         case "summary":
-            if end_time == "":
-                end_time = start_time
-            fetch_path = f"/api/hackatime/v1/users/current/summaries?start={start_time}&end={end_time}"
+            if str2 == "":
+                str2 = str1
+            fetch_path = f"/api/hackatime/v1/users/{username}/summaries?start={str1}&end={str2}"
             print("SUMMARIES ADDED")
 
         case "status_bar":
-            fetch_path = "/api/hackatime/v1/users/current/statusbar/today"
+            fetch_path = f"/api/hackatime/v1/users/{username}/statusbar/today"
             print("TODAY'S STATUS BAR FETCHED")
 
         case "a_week_stats":
-            fetch_path = "/api/hackatime/v1/users/current/stats/last_7_days"
+            fetch_path = "/api/hackatime/v1/users/{username}/stats/last_7_days"
             print("WEEK'S DATA FETCHED")
+
+        case "project_details":
+            fetch_path = f"/api/v1/users/{username}/project/{str1}"
+            print(f"PROJECT DETAILS FETCHED FOR {str1}")
 
         case _:
             print("Invalid input")
