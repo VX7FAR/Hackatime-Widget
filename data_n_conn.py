@@ -66,3 +66,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
 
 def fetch_today_date():
     return datetime.datetime.utcnow().isoformat()[0:10]
+
+def write_Data_to_json(data, filename : str, ind : int = 4):
+    with open(filename, "w") as file:
+        json.dump(data, file, indent=ind)

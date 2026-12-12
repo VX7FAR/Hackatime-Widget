@@ -23,9 +23,8 @@ today_date = data_n_conn.fetch_today_date()#
 test_Date = "2026-12-10"
 
 #                           Prints data
-hackatime_Data = data_n_conn.get_Data_from_hackatime("user_data", test_Date)
-with open("Stats.json", "w") as file:
-    json.dump(hackatime_Data, file, indent=4)
+hackatime_Data = data_n_conn.get_Data_from_hackatime("user_data", today_date)
+data_n_conn.write_Data_to_json(hackatime_Data, "Stats.json")
 
 data_json["username"] = hackatime_Data["data"]["username"]
 data_json["user_id"] = hackatime_Data["data"]["id"]
