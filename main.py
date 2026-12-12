@@ -2,30 +2,42 @@
 import json
 import data_n_conn
 import datetime
+import dataclasses
 from dataclasses import dataclass
 
 @dataclass
 class Project:
     name: str
-    hours: int
+    hours: str
     minutes: int
 
-projects = []
+data_json = {
+    "username" : "VEX7FAR",
+    "user_id" : 0,
+    "total_hours" : 0,
+    "total_minutes" : 0,
+    "projects" : []
+}
 
-today_date = data_n_conn.fetch_today_date()
+today_date = data_n_conn.fetch_today_date()#
+test_Date = "2026-12-10"
 
 #                           Prints data
-hackatime_Data = data_n_conn.get_Data_from_hackatime("detailed_stats", "MediScene")
-
+hackatime_Data = data_n_conn.get_Data_from_hackatime("user_data", test_Date)
 with open("Stats.json", "w") as file:
     json.dump(hackatime_Data, file, indent=4)
 
-with open("Stats.json", "r") as file:
-    user_Data = json.load(file)
+data_json["username"] = hackatime_Data["data"]["username"]
+data_json["user_id"] = hackatime_Data["data"]["id"]
 
-# data = user_Data["data"][0]["projects"]
+hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", test_Date)
+data_json["total_hours"] = hackatime_Data["data"][0]["grand_total"]["hours"]
+data_json["total_minutes"] = hackatime_Data["data"][0]["grand_total"]["minutes"]
 
-# for temp_project in data:
-#     projects.append(Project(temp_project["name"], temp_project["hours"], temp_project["minutes"]))
+for p in hackatime_Data["data"][0]["projects"]:
+    temp_project = Project(p["name"], p["hours"], p["minutes"])
+    data_json["projects"].append(dataclasses.asdict(temp_project))
 
-# print(projects)
+
+with open("temp.json", "w") as file:
+    json.dump(data_json, file, indent=4)

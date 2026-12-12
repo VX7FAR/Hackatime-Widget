@@ -32,9 +32,17 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
             fetch_path = "/api/hackatime/v1/users/{username}/stats/last_7_days"
             print("WEEK'S DATA FETCHED")
 
-        case "project_details":
-            fetch_path = f"/api/v1/users/{username}/project/{str1}"
-            print(f"PROJECT DETAILS FETCHED FOR {str1}")
+        case "project_stats":
+            # Fetches hours and languages in a specific project on a
+            fetch_path = f"/api/v1/users/{username}/stats?filter_by_project={str1}"
+
+        case "all_projects":
+            fetch_path = f"/api/v1/users/{username}/projects"
+            print("PROJECTS FETCHED")
+
+        case "test":    
+            fetch_path = "/api/v1/users/VEX7FAR/stats?start_date=2016-12-10&end_date=2026-12-10&filter_by_project=MediScene"
+            # fetch_path = "/api/v1/my/heartbeats/most_recent"
 
         case _:
             print("Invalid input")
