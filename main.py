@@ -29,7 +29,7 @@ data_n_conn.write_Data_to_json(hackatime_Data, "Stats.json")
 data_json["username"] = hackatime_Data["data"]["username"]
 data_json["user_id"] = hackatime_Data["data"]["id"]
 
-hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", test_Date)
+hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", today_date)
 data_json["total_hours"] = hackatime_Data["data"][0]["grand_total"]["hours"]
 data_json["total_minutes"] = hackatime_Data["data"][0]["grand_total"]["minutes"]
 
