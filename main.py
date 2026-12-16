@@ -1,42 +1,24 @@
-# USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC USE UTC       "2026-12-10", "2026-12-11"
 import json
-import data_n_conn
-import datetime
-import dataclasses
-from dataclasses import dataclass
+import sys
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QLabel, QWidget, QApplication, QVBoxLayout
 
-@dataclass
-class Project:
-    name: str
-    hours: str
-    minutes: int
+with open("temp.json", "r") as file:
+    user_Data = json.load(file)
 
-data_json = {
-    "username" : "VEX7FAR",
-    "user_id" : 0,
-    "total_hours" : 0,
-    "total_minutes" : 0,
-    "projects" : []
-}
+app = QApplication(sys.argv)
+window = QWidget()
+layout = QVBoxLayout()
+window.setFixedSize(600,400)
+window.setWindowFlags(
+    Qt.WindowType.FramelessWindowHint
+)
 
-today_date = data_n_conn.fetch_today_date()#
-test_Date = "2026-12-10"
+label = QLabel("Text")
+layout.addWidget(label)
+label.setStyleSheet("color: #092941; font-size : 50px;")
+label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-#                           Prints data
-hackatime_Data = data_n_conn.get_Data_from_hackatime("user_data", today_date)
-data_n_conn.write_Data_to_json(hackatime_Data, "Stats.json")
-
-data_json["username"] = hackatime_Data["data"]["username"]
-data_json["user_id"] = hackatime_Data["data"]["id"]
-
-hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", today_date)
-data_json["total_hours"] = hackatime_Data["data"][0]["grand_total"]["hours"]
-data_json["total_minutes"] = hackatime_Data["data"][0]["grand_total"]["minutes"]
-
-for p in hackatime_Data["data"][0]["projects"]:
-    temp_project = Project(p["name"], p["hours"], p["minutes"])
-    data_json["projects"].append(dataclasses.asdict(temp_project))
-
-
-with open("temp.json", "w") as file:
-    json.dump(data_json, file, indent=4)
+window.setLayout(layout)
+window.show()
+app.exec()

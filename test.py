@@ -1,32 +1,29 @@
+import json
 import sys
-import random
-from PySide6 import QtCore, QtWidgets, QtGui
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QWidget, QLabel, QPushButton, QVBoxLayout, QApplication
 
-class MyWidget(QtWidgets.QWidget):
-    def __init__(self):
-        super().__init__()
+with open("temp.json", "r") as file:
+    data = json.load(file)
 
-        self.hello = ["Hallo Welt", "Hei maailma", "Hola Mundo", "Привет мир"]
+app = QApplication(sys.argv)
+app.setQuitOnLastWindowClosed(False)
 
-        self.button = QtWidgets.QPushButton("Click me!")
-        self.text = QtWidgets.QLabel("Hello World",
-                                     alignment=QtCore.Qt.AlignCenter)
+window = QWidget()
+window.setFixedSize(400,500)
 
-        self.layout = QtWidgets.QVBoxLayout(self)
-        self.layout.addWidget(self.text)
-        self.layout.addWidget(self.button)
+window.setWindowFlag(
+    # Qt.WindowType.FramelessWindowHint |
+    # Qt.WindowType.WindowStaysOnTopHint |
+    Qt.WindowType.Widget
+)
 
-        self.button.clicked.connect(self.magic)
+layout = QVBoxLayout()
 
-    @QtCore.Slot()
-    def magic(self):
-        self.text.setText(random.choice(self.hello))
+label = QLabel("label")
+layout.addWidget(label)
+# label.show()
+window.setLayout(layout)
+window.show()
 
-if __name__ == "__main__":
-    app = QtWidgets.QApplication([])
-
-    widget = MyWidget()
-    widget.resize(800, 600)
-    widget.show()
-
-    sys.exit(app.exec())
+sys.exit(app.exec())

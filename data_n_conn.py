@@ -4,6 +4,7 @@ import datetime
 
 username = "VEX7FAR"
 
+
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
     api = open("api.txt", "r").readline()
@@ -41,7 +42,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
             print("PROJECTS FETCHED")
 
         case "test":    
-            fetch_path = "/api/v1/users/VEX7FAR/stats?start_date=2016-12-10&end_date=2026-12-10&filter_by_project=MediScene"
+            fetch_path = "/api/v1/users/VEX7FAR/stats?from=2026-12-10&interval=custom&project=MediScene&to=2026-12-10&boundary_aware=false"
             # fetch_path = "/api/v1/my/heartbeats/most_recent"
 
         case _:
@@ -70,3 +71,34 @@ def fetch_today_date():
 def write_Data_to_json(data, filename : str, ind : int = 4):
     with open(filename, "w") as file:
         json.dump(data, file, indent=ind)
+
+
+# @dataclass
+# class Project:
+#     name: str
+#     hours: str
+#     minutes: int
+
+
+# data_json = {
+#     "username" : "VEX7FAR",
+#     "user_id" : 0,
+#     "total_hours" : 0,
+#     "total_minutes" : 0,
+#     "projects" : []
+# }
+
+# data_json["username"] = hackatime_Data["data"]["username"]
+# data_json["user_id"] = hackatime_Data["data"]["id"]
+
+# hackatime_Data = data_n_conn.get_Data_from_hackatime("summary", today_date)
+# data_json["total_hours"] = hackatime_Data["data"][0]["grand_total"]["hours"]
+# data_json["total_minutes"] = hackatime_Data["data"][0]["grand_total"]["minutes"]
+
+# for p in hackatime_Data["data"][0]["projects"]:
+#     temp_project = Project(p["name"], p["hours"], p["minutes"])
+#     data_json["projects"].append(dataclasses.asdict(temp_project))
+
+
+# with open("temp.json", "w") as file:
+#     json.dump(data_json, file, indent=4)
