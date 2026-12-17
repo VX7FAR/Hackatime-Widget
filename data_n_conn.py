@@ -42,7 +42,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
             print("PROJECTS FETCHED")
 
         case "test":    
-            fetch_path = "/api/v1/users/VEX7FAR/stats?from=2026-12-10&interval=custom&project=MediScene&to=2026-12-10&boundary_aware=false"
+            fetch_path = "/api/hackatime/v1/users/current/statusbar/today"
             # fetch_path = "/api/v1/my/heartbeats/most_recent"
 
         case _:
@@ -102,3 +102,6 @@ def write_Data_to_json(data, filename : str, ind : int = 4):
 
 # with open("temp.json", "w") as file:
 #     json.dump(data_json, file, indent=4)
+
+hackatime_Data = get_Data_from_hackatime("test")
+print(hackatime_Data)

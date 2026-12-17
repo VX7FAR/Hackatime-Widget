@@ -1,54 +1,46 @@
-import json
 import sys
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QLabel, QWidget, QApplication, QVBoxLayout, QHBoxLayout
+from PySide6.QtGui import QBrush, QPainter, QColor, QPen
+from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout
 
-class GUIManager(QWidget):
-    def __init__(self, qapp  : QApplication):
+class HeadBox(QWidget):
+    def __init__(self, text_label:str, sizex: int, sizey: int, font: int = 25, weight: int = 400):
         super().__init__()
-        self.app = qapp
-        self.mainlayout = QHBoxLayout()
 
-        self.infolayout = QVBoxLayout()
-        self.title = QLabel("Title")
-        self.title.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter)
-        self.title.setStyleSheet("font-weight: 700; font-size: 50px; padding: 0px;")
-        self.title.setFixedSize(300, 200)
-
-        self.desc = QLabel("Description")
-        self.desc.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        self.desc.setStyleSheet("font-size: 25px; padding: 0px;")
-        self.desc.setFixedSize(300, 200)
-
-        self.lay = QVBoxLayout()
-        self.test_text = QLabel("ANDWAWD")
-        self.test_text.setAlignment(Qt.AlignmentFlag.AlignHCenter)
-        self.test_text.setStyleSheet("font-size: 25px; padding: 0px;")
-        self.test_text.setFixedSize(300, 200)
-
-
-        self.setFixedSize(600,400)
         self.setWindowFlags(Qt.WindowType.FramelessWindowHint)
 
+        self.setStyleSheet("""
+            background-color: cadetblue;
+            margin: 0%;
+        """)
+
+        self.layout = QHBoxLayout(self)
+        # self.setContentsMargins(10,10,10,10)
+
+        self.title = QLabel(text_label)
+        self.title.setStyleSheet(f"font-size: {font}px; font-weight: 700;")
+
+        # self.setFixedSize(sizex, sizey)
+        self.layout.addWidget(self.title)
+        self.setLayout(self.layout)
+
         pass
+  
+app = QApplication(sys.argv)
+window = QWidget()
+mainlayout = QVBoxLayout()
+topbox = QHBoxLayout()
 
-    def render(self):
-        self.infolayout.addWidget(self.title)
-        self.infolayout.addWidget(self.desc)
-        self.lay.addWidget(self.test_text)
+timelabel = HeadBox("00h 00min", 100, 50, 25, 700)
+desc = HeadBox("Across mediscene, and,a da dn,mnedd", 200, 50, 15, 400)
 
-        self.mainlayout.addLayout(self.infolayout)
-        self.mainlayout.addLayout(self.lay)
+topbox.setContentsMargins(0,0,0,0)
+topbox.setSpacing(0)
+topbox.addWidget(timelabel)
+topbox.addWidget(desc)
+window.setLayout(topbox)
+window.show()
 
-        self.setLayout(self.mainlayout)
-        self.show()
-        self.app.exec()
+print(window.size())
 
-
-
-with open("temp.json", "r") as file:
-    user_Data = json.load(file)
-
-hc_app = QApplication(sys.argv)
-gui = GUIManager(hc_app)
-gui.render()
+app.exit(app.exec())
