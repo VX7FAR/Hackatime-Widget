@@ -30,7 +30,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
             print("TODAY'S STATUS BAR FETCHED")
 
         case "a_week_stats":
-            fetch_path = "/api/hackatime/v1/users/{username}/stats/last_7_days"
+            fetch_path = f"/api/hackatime/v1/users/{username}/stats/last_7_days"
             print("WEEK'S DATA FETCHED")
 
         case "project_stats":

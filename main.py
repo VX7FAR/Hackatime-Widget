@@ -1,12 +1,18 @@
 import sys
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QPainter, QColor, QPen, QFontMetrics
-from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout, QSizePolicy
+from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout, QSizePolicy, QGridLayout
+
+projects = [
+    ("Medscene", "12h 30m"),
+    ("Hackatime", "8h 15m"),
+    ("Unity", "5h 40m")
+]
 
 light_clr = "#3B4E68"
 dark_clr = "#1A222E"
 
-def new_elided_text(title: str, width: int):
+def new_elided_qlabel(title: str, width: int):
     label = QLabel(title)
     metric = QFontMetrics(label.font())
     shortened = metric.elidedText(label.text(), Qt.TextElideMode.ElideRight, width)
@@ -30,30 +36,24 @@ class HeadBox(QWidget):
         self.title.setStyleSheet(f"font-size: {font}px; font-weight: {weight}; border-radius: 5px;")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
-
-
         self.boxlayout.addWidget(self.title)
         self.setLayout(self.boxlayout)
 
         pass
 
-class List_box(QWidget):
+class list_widget(QWidget):
     def __init__(self):
         super().__init__()
 
-        self.setStyleSheet(f"background-color: {light_clr}; border-radius: 5px;")
+        self.setStyleSheet(f"background-color:{light_clr};")
+        self.listlayout = QGridLayout(self)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
 
-        self.list_layout = QVBoxLayout(self)
-        self.list_layout.setContentsMargins(2,2,2,2)
-        # self.setFixedSize(100, 50)
+        self.listlayout.addWidget(QLabel("MEDISCENE"), 0,0)
+        self.listlayout.addWidget(QLabel("10hr 20m"), 0,1, Qt.AlignmentFlag.AlignRight)
 
-        self.title = "ABCDEFadwbnadmab"
-        self.label = new_elided_text("aa", 50)
-
-        self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        self.list_layout.addWidget(self.label)
-        self.setLayout(self.list_layout)
+        self.setLayout(self.listlayout)
+        pass
         
   
 app = QApplication(sys.argv)
@@ -76,12 +76,8 @@ timelabel = HeadBox("00h 00min", 50, 25, 700)
 topbox.addWidget(timelabel)
 
 #BOTTOM SECTION OF WIDGET
-box1 = List_box()
-box2 = List_box()
-box3 = List_box()
-bottombox.addWidget(box1)
-bottombox.addWidget(box2)
-bottombox.addWidget(box3)
+box = list_widget()
+bottombox.addWidget(box)
 bottombox.setContentsMargins(0,0,0,0)
 bottombox.setSpacing(0)
 
