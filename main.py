@@ -48,9 +48,14 @@ class list_widget(QWidget):
         self.setStyleSheet(f"background-color:{light_clr};")
         self.listlayout = QGridLayout(self)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
+        self.listlayout.setContentsMargins(3,3,3,3)
 
         self.listlayout.addWidget(QLabel("MEDISCENE"), 0,0)
         self.listlayout.addWidget(QLabel("10hr 20m"), 0,1, Qt.AlignmentFlag.AlignRight)
+        
+
+        self.listlayout.setColumnStretch(0,2.5)
+        self.listlayout.setColumnStretch(1,1.5)
 
         self.setLayout(self.listlayout)
         pass
