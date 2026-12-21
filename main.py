@@ -42,22 +42,39 @@ class HeadBox(QWidget):
         pass
 
 class list_widget(QWidget):
-    def __init__(self):
+    def __init__(self, data: dict):
         super().__init__()
 
-        self.setStyleSheet(f"background-color:{light_clr};")
-        self.listlayout = QGridLayout(self)
-        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
-        self.listlayout.setContentsMargins(3,3,3,3)
+        self.listbg = QWidget(self)
+        self.listbg.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        # self.listbg.setContentsMargins(0,0,0,0)
+        listarrangement = QVBoxLayout(self)
+        # listarrangement.setSpacing(0)
+        listarrangement.setContentsMargins(3,3,3,3)
 
-        self.listlayout.addWidget(QLabel("MEDISCENE"), 0,0)
-        self.listlayout.addWidget(QLabel("10hr 20m"), 0,1, Qt.AlignmentFlag.AlignRight)
-        
+        self.setStyleSheet(f"background-color:{light_clr}; border-radius: 5px;")
+        self.listlayout = QGridLayout(self)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+
+        # self.listlayout.addWidget(QLabel("MEDISCENE"), 0,0)
+        # self.listlayout.addWidget(QLabel("10hr 20m"), 0,1, Qt.AlignmentFlag.AlignRight)
+        # self.listlayout.addWidget(QLabel("MEDISCENE"), 1,0)
+        # self.listlayout.addWidget(QLabel("10hr 20m"), 1,1, Qt.AlignmentFlag.AlignRight)
+        # self.listlayout.addWidget(QLabel("MEDISCENE"), 2,0)
+        # self.listlayout.addWidget(QLabel("10hr 20m"), 2,1, Qt.AlignmentFlag.AlignRight)
+
+        for index, (key, value) in enumerate(data):
+            self.listlayout.addWidget(QLabel(key), index,0)
+            self.listlayout.addWidget(QLabel(value), index,1, Qt.AlignmentFlag.AlignRight)
+
 
         self.listlayout.setColumnStretch(0,2.5)
         self.listlayout.setColumnStretch(1,1.5)
 
-        self.setLayout(self.listlayout)
+        self.listbg.setLayout(self.listlayout)
+        listarrangement.addWidget(self.listbg)
+        listarrangement.addWidget(self)
+        self.setLayout(listarrangement)
         pass
         
   
@@ -81,8 +98,12 @@ timelabel = HeadBox("00h 00min", 50, 25, 700)
 topbox.addWidget(timelabel)
 
 #BOTTOM SECTION OF WIDGET
-box = list_widget()
-bottombox.addWidget(box)
+box1 = list_widget(projects)
+box2 = list_widget(projects)
+box3 = list_widget(projects)
+bottombox.addWidget(box1)
+bottombox.addWidget(box2)
+bottombox.addWidget(box3)
 bottombox.setContentsMargins(0,0,0,0)
 bottombox.setSpacing(0)
 
