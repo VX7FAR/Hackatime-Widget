@@ -9,8 +9,9 @@ projects = [
     ("Unity", "5h 40m")
 ]
 
-light_clr = "#3B4E68"
-dark_clr = "#1A222E"
+light_clr = "#1A1B27"
+dark_clr = "#10111A"
+border_clr = "#434556"
 
 def new_elided_qlabel(title: str, width: int):
     label = QLabel(title)
@@ -25,6 +26,7 @@ class HeadBox(QWidget):
 
         self.setStyleSheet(f"""
             background-color: {light_clr};
+            border: 2px solid {border_clr};
         """)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setFixedHeight(sizey)
@@ -46,26 +48,23 @@ class list_widget(QWidget):
         super().__init__()
 
         self.listbg = QWidget(self)
-        self.listbg.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.listbg.setObjectName("gridborder")
+        brder_Str = f"border: 2px solid {border_clr}"
+        self.listbg.setStyleSheet("#gridborder { border: 2px solid " + border_clr + ";}")
+        self.listbg.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         # self.listbg.setContentsMargins(0,0,0,0)
         listarrangement = QVBoxLayout(self)
         # listarrangement.setSpacing(0)
         listarrangement.setContentsMargins(3,3,3,3)
 
-        self.setStyleSheet(f"background-color:{light_clr}; border-radius: 5px;")
+        self.setStyleSheet(f"background-color:{light_clr}; border-radius: 5px; border:")
         self.listlayout = QGridLayout(self)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-
-        # self.listlayout.addWidget(QLabel("MEDISCENE"), 0,0)
-        # self.listlayout.addWidget(QLabel("10hr 20m"), 0,1, Qt.AlignmentFlag.AlignRight)
-        # self.listlayout.addWidget(QLabel("MEDISCENE"), 1,0)
-        # self.listlayout.addWidget(QLabel("10hr 20m"), 1,1, Qt.AlignmentFlag.AlignRight)
-        # self.listlayout.addWidget(QLabel("MEDISCENE"), 2,0)
-        # self.listlayout.addWidget(QLabel("10hr 20m"), 2,1, Qt.AlignmentFlag.AlignRight)
 
         for index, (key, value) in enumerate(data):
             self.listlayout.addWidget(QLabel(key), index,0)
             self.listlayout.addWidget(QLabel(value), index,1, Qt.AlignmentFlag.AlignRight)
+        self.listlayout.setSpacing(7)
 
 
         self.listlayout.setColumnStretch(0,2.5)
@@ -94,7 +93,7 @@ bottombox = QHBoxLayout()
 topbox.setContentsMargins(0,0,0,0)
 topbox.setSpacing(0)
 topbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
-timelabel = HeadBox("00h 00min", 50, 25, 700)
+timelabel = HeadBox("00h 00min", 75, 35, 700)
 topbox.addWidget(timelabel)
 
 #BOTTOM SECTION OF WIDGET
