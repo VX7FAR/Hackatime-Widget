@@ -13,7 +13,7 @@ project[]:
         minutes(int):
 
 algorithm:
-- get list of project names from "summary" of {todays_date}                                   /
--       arrange the json in a new json "data.json"
-- get list of languages in the project using "project_stats" of {todays_date}                 /
-- arrange this json and then combine to "data.json"
+- Fetch today logged hours                  "status_bar"
+- fetch projects and total hours            "summary, todaydate"
+- Fetch language and total hours            "detailed_stats"- also gives userdata
+- fetch rank and add username in there      "rank"
