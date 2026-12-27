@@ -2,7 +2,7 @@ import http.client
 import json
 import datetime
 
-username = "VEX7FAR"
+username = ""
 
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
@@ -11,7 +11,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
 
     match to_fetch:
         case "user_data":
-            fetch_path = f"/api/hackatime/v1/users/{username}"
+            fetch_path = f"/api/hackatime/v1/users/%7Bid%7D"
             print("USER DATA PROVIED")
 
         case "detailed_stats":
@@ -73,3 +73,6 @@ def fetch_today_date():
 def write_Data_to_json(data, filename : str, ind : int = 4):
     with open(filename, "w") as file:
         json.dump(data, file, indent=ind)
+
+def get_total_Data(todays_date: str):
+    pass

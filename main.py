@@ -7,7 +7,7 @@ import data_n_conn as conn
 from dataclasses import dataclass
 import json
 
-todays_Date = "2026-12-10"
+todays_Date = conn.fetch_today_date()
 
 bg = graphics.theme_colours["bg"]  
 main = graphics.theme_colours["main"]
@@ -28,6 +28,10 @@ data_json = {
     "languages" : []
 }
 
+hackatimedata = conn.get_Data_from_hackatime("user_data")
+conn.username = hackatimedata["data"]["username"]
+
+# #region datafetch
 # User info
 hackatimedata = conn.get_Data_from_hackatime("summary", todays_Date)
 data_json["total_hours"] = hackatimedata["data"][0]["grand_total"]["hours"]
@@ -45,7 +49,6 @@ for p in hackatimedata["data"][0]["projects"]:
 
 # Lang and userdata
 hackatimedata = conn.get_Data_from_hackatime("detailed_stats")
-conn.write_Data_to_json(hackatimedata, "Stats.json")
 data_json["username"] = hackatimedata["data"]["username"]
 data_json["user_id"] = hackatimedata["data"]["user_id"]
 for p in hackatimedata["data"]["languages"][:5]:
@@ -61,6 +64,9 @@ hackatimedata = conn.get_Data_from_hackatime("rank")
 for username in hackatimedata["entries"]:
     if username["user"]["username"] == "VEX7FAR":
         data_json["rank"] = username["rank"]
+
+conn.write_Data_to_json(data_json, "Stats.json")
+#endregion
 
 #region uiworking
 
