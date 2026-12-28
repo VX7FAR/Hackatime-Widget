@@ -2,7 +2,7 @@ import http.client
 import json
 import datetime
 
-username = ""
+username = "VEX7FAR"
 
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
@@ -70,9 +70,55 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
 def fetch_today_date():
     return datetime.datetime.utcnow().isoformat()[0:10]
 
-def write_Data_to_json(data, filename : str, ind : int = 4):
+def write_Data_to_json(data, filename : str = "Stats.json", ind : int = 4):
     with open(filename, "w") as file:
         json.dump(data, file, indent=ind)
 
-def get_total_Data(todays_date: str):
+def get_total_Data(todays_Date: str):
+    hackatimedata = get_Data_from_hackatime("user_data")
+    username = hackatimedata["data"]["username"]
+
+    data_json = {
+    "username" : "VEX7FAR",
+    "user_id" : 0,
+    "rank" : 0,
+    "total_hours" : 0,
+    "total_minutes" : 0,
+    "projects" : [],
+    "languages" : []
+    }
+
+    hackatimedata = get_Data_from_hackatime("summary", todays_Date)
+    data_json["total_hours"] = hackatimedata["data"][0]["grand_total"]["hours"]
+    data_json["total_minutes"] = hackatimedata["data"][0]["grand_total"]["minutes"]
+
+    #Project and hours
+    hackatimedata = get_Data_from_hackatime("summary", todays_Date)
+    for p in hackatimedata["data"][0]["projects"]:
+        temp_dict = ({
+            "name" : p["name"],
+            "hours" : str(p["hours"]),
+            "minutes" : str(p["minutes"])
+        })
+        data_json["projects"].append(temp_dict)
+
+    # Lang and userdata
+    hackatimedata = get_Data_from_hackatime("detailed_stats")
+    data_json["username"] = hackatimedata["data"]["username"]
+    data_json["user_id"] = hackatimedata["data"]["user_id"]
+    for p in hackatimedata["data"]["languages"][:5]:
+        temp_dict = ({
+            "name" : p["name"],
+            "hours" : str(p["hours"]),
+            "minutes" : str(p["minutes"])
+        })
+        data_json["projects"].append(temp_dict)
+
+    # Rank fetcher
+    hackatimedata = get_Data_from_hackatime("rank")
+    for username in hackatimedata["entries"]:
+        if username["user"]["username"] == "VEX7FAR":
+            data_json["rank"] = username["rank"]
+
+    return data_json
     pass

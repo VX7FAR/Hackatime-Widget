@@ -14,59 +14,10 @@ main = graphics.theme_colours["main"]
 border = graphics.theme_colours["border"]    
 highlight = graphics.theme_colours["highlight"]
   
+dat = conn.get_total_Data("2026-12-10")
+conn.write_Data_to_json(dat, "Stats.json")
 
-temp_dict = []
-
-
-data_json = {
-    "username" : "VEX7FAR",
-    "user_id" : 0,
-    "rank" : 0,
-    "total_hours" : 0,
-    "total_minutes" : 0,
-    "projects" : [],
-    "languages" : []
-}
-
-hackatimedata = conn.get_Data_from_hackatime("user_data")
-conn.username = hackatimedata["data"]["username"]
-
-# #region datafetch
-# User info
-hackatimedata = conn.get_Data_from_hackatime("summary", todays_Date)
-data_json["total_hours"] = hackatimedata["data"][0]["grand_total"]["hours"]
-data_json["total_minutes"] = hackatimedata["data"][0]["grand_total"]["minutes"]
-
-#Project and hours
-hackatimedata = conn.get_Data_from_hackatime("summary", todays_Date)
-for p in hackatimedata["data"][0]["projects"]:
-    temp_dict = ({
-        "name" : p["name"],
-        "hours" : str(p["hours"]),
-        "minutes" : str(p["minutes"])
-    })
-    data_json["projects"].append(temp_dict)
-
-# Lang and userdata
-hackatimedata = conn.get_Data_from_hackatime("detailed_stats")
-data_json["username"] = hackatimedata["data"]["username"]
-data_json["user_id"] = hackatimedata["data"]["user_id"]
-for p in hackatimedata["data"]["languages"][:5]:
-    temp_dict = ({
-        "name" : p["name"],
-        "hours" : str(p["hours"]),
-        "minutes" : str(p["minutes"])
-    })
-    data_json["projects"].append(temp_dict)
-
-# Rank fetcher
-hackatimedata = conn.get_Data_from_hackatime("rank")
-for username in hackatimedata["entries"]:
-    if username["user"]["username"] == "VEX7FAR":
-        data_json["rank"] = username["rank"]
-
-conn.write_Data_to_json(data_json, "Stats.json")
-#endregion
+# conn.write_Data_to_json(conn.get_Data_from_hackatime("summary", "2026-12-10"))
 
 #region uiworking
 
