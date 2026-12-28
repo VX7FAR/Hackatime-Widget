@@ -17,3 +17,7 @@ algorithm:
 - fetch projects and total hours            "summary, todaydate"
 - Fetch language and total hours            "detailed_stats"- also gives userdata
 - fetch rank and add username in there      "rank"
+
+before main exe:
+- uncomment the rank fetcher
+- add a way to fetch today's date not the specific date

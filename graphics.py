@@ -55,9 +55,11 @@ class list_widget(QWidget):
         self.listlayout.setColumnStretch(0, 2.5)
         self.listlayout.setColumnStretch(1, 1.5)
 
-        for index, (key, value) in enumerate(data):
-            self.listlayout.addWidget(QLabel(key), index + 1,0)
-            self.listlayout.addWidget(QLabel(value), index + 1,1, Qt.AlignmentFlag.AlignRight)
+        # print(data)
+        for index, (key, value) in enumerate(data.items()):
+            self.listlayout.addWidget(QLabel(key), index + 1, 0)
+            self.listlayout.addWidget(QLabel(value), index + 1, 1, Qt.AlignmentFlag.AlignRight)
+
         self.listlayout.setSpacing(7)
 
         self.listbg.setLayout(self.listlayout)

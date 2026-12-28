@@ -84,8 +84,8 @@ def get_total_Data(todays_Date: str):
     "rank" : 0,
     "total_hours" : 0,
     "total_minutes" : 0,
-    "projects" : [],
-    "languages" : []
+    "projects" : {},
+    "languages" : {}
     }
 
     hackatimedata = get_Data_from_hackatime("summary", todays_Date)
@@ -94,31 +94,31 @@ def get_total_Data(todays_Date: str):
 
     #Project and hours
     hackatimedata = get_Data_from_hackatime("summary", todays_Date)
+    temp_dict = {}
     for p in hackatimedata["data"][0]["projects"]:
-        temp_dict = ({
-            "name" : p["name"],
-            "hours" : str(p["hours"]),
-            "minutes" : str(p["minutes"])
-        })
-        data_json["projects"].append(temp_dict)
+        data_json["projects"][p["name"]] = str(p["hours"]) + "h " + str(p["minutes"]) + "m"
+
+    while(len(data_json["projects"]) < 5):
+        index = len(data_json["projects"])
+        data_json["projects"]["----" + " " * index] = "--h --m"
 
     # Lang and userdata
     hackatimedata = get_Data_from_hackatime("detailed_stats")
     data_json["username"] = hackatimedata["data"]["username"]
     data_json["user_id"] = hackatimedata["data"]["user_id"]
+    temp_dict = {}
     for p in hackatimedata["data"]["languages"][:5]:
-        temp_dict = ({
-            "name" : p["name"],
-            "hours" : str(p["hours"]),
-            "minutes" : str(p["minutes"])
-        })
-        data_json["projects"].append(temp_dict)
+        data_json["languages"][p["name"]] = str(p["hours"]) + "h " + str(p["minutes"]) + "m"
+
+    while(len(data_json["languages"]) < 5):
+        index = len(data_json["languages"])
+        data_json["languages"]["----" + " " * index] = "--h --m"
 
     # Rank fetcher
-    hackatimedata = get_Data_from_hackatime("rank")
-    for username in hackatimedata["entries"]:
-        if username["user"]["username"] == "VEX7FAR":
-            data_json["rank"] = username["rank"]
+    # hackatimedata = get_Data_from_hackatime("rank")
+    # for username in hackatimedata["entries"]:
+    #     if username["user"]["username"] == "VEX7FAR":
+    #         data_json["rank"] = username["rank"]
 
     return data_json
     pass
