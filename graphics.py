@@ -12,7 +12,7 @@ theme_colours = {
 
 
 class HeadBox(QWidget):
-    def __init__(self, text_label:str, sizey: int, font: int = 25, weight: int = 400):
+    def __init__(self, text_label:str, rank: int, sizey: int, font: int = 25, weight: int = 400):
         super().__init__()
 
         self.setStyleSheet(f"""
@@ -25,7 +25,7 @@ class HeadBox(QWidget):
         self.boxlayout = QHBoxLayout(self)
         self.boxlayout.setContentsMargins(2,2,2,2)
 
-        self.title = QLabel("Today: " + text_label)
+        self.title = QLabel("Today: " + text_label + " | Rank: " + str(rank))
         self.title.setStyleSheet(f"font-size: {font}px; font-weight: {weight}; border-radius: 5px; color: " + theme_colours["highlight"] + ";")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
