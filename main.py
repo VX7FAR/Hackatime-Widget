@@ -12,9 +12,10 @@ frame_Delay_ms = 10000
 def event_func():
     data = conn.get_total_Data(todays_Date)
     timelabel.title.setText("#" + str(data["rank"]) + " | Today: " + str(data["total_hours"]) + "h " + str(data["total_minutes"]) + "m")
+    if data["data_Fetched"] == "false":
+        timelabel.title.setText("INVALID API/PRIVATE ACCOUNT")
     box1.update_info(data["projects"])
     box2.update_info(data["languages"])
-
     pass
 
 timer = QTimer()
@@ -50,6 +51,9 @@ topbox.setContentsMargins(0,0,0,0)
 topbox.setSpacing(0)
 topbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
 timelabel = graphics.HeadBox("#" + str(data["rank"]) + " | Today: " + str(data["total_hours"]) + "h " + str(data["total_minutes"]) + "m",  75, 35, 800)
+if data["data_Fetched"] == "false":
+    timelabel.title.setText("INVALID API/PRIVATE ACCOUNT")
+    
 topbox.addWidget(timelabel)
 
 #BOTTOM SECTION OF WIDGET

@@ -7,7 +7,6 @@ username = "VEX7FAR"
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
     api = open("api.txt", "r").readline()
-    
 
     match to_fetch:
         case "user_data":
@@ -76,18 +75,34 @@ def write_Data_to_json(data, filename : str = "Stats.json", ind : int = 4):
         json.dump(data, file, indent=ind)
 
 def get_total_Data(todays_Date: str):
-    hackatimedata = get_Data_from_hackatime("user_data")
-    username = hackatimedata["data"]["username"]
-
     data_json = {
-    "username" : "VEX7FAR",
-    "user_id" : 0,
-    "rank" : 0,
-    "total_hours" : 0,
-    "total_minutes" : 0,
-    "projects" : {},
-    "languages" : {}
+        "data_Fetched": "false",
+        "username": "",
+        "user_id": "",
+        "rank": 0,
+        "total_hours": 0,
+        "total_minutes": 0,
+        "projects": {},
+        "languages": {}
     }
+    
+    hackatimedata = get_Data_from_hackatime("user_data")
+
+    if "data" not in hackatimedata:
+        print("INVALID API")
+        while(len(data_json["languages"]) < 5):
+            index = len(data_json["languages"])
+            data_json["languages"]["----" + " " * index] = "--h --m"
+        while(len(data_json["projects"]) < 5):
+            index = len(data_json["projects"])
+            data_json["projects"]["----" + " " * index] = "--h --m"
+        return data_json
+        pass 
+    else:
+        data_json["data_Fetched"] = "true"
+    
+    username = hackatimedata["data"]["username"]
+    data_json["username"] = username
 
     hackatimedata = get_Data_from_hackatime("summary", todays_Date)
     data_json["total_hours"] = hackatimedata["data"][0]["grand_total"]["hours"]

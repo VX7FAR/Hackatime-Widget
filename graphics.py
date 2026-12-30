@@ -75,3 +75,4 @@ class list_widget(QWidget):
         for index, (key, value) in enumerate(data.items()):
             self.listlayout.addWidget(QLabel(key), index + 1, 0)
             self.listlayout.addWidget(QLabel(value), index + 1, 1, Qt.AlignmentFlag.AlignRight)
+
