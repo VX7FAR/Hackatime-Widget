@@ -42,6 +42,7 @@ def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
 
         case "rank":
             fetch_path = "/api/v1/leaderboard/daily"
+            print("RANK FETCHED")
 
         case "test":    
             fetch_path = "/api/v1/leaderboard/daily"
@@ -115,10 +116,12 @@ def get_total_Data(todays_Date: str):
         data_json["languages"]["----" + " " * index] = "--h --m"
 
     # Rank fetcher
-    # hackatimedata = get_Data_from_hackatime("rank")
-    # for username in hackatimedata["entries"]:
-    #     if username["user"]["username"] == "VEX7FAR":
-    #         data_json["rank"] = username["rank"]
+    hackatimedata = get_Data_from_hackatime("rank")
+    write_Data_to_json(hackatimedata, "temp.json")
+    for rankdat in hackatimedata["entries"]:
+        if rankdat["user"]["username"] == username:
+            data_json["rank"] = rankdat["rank"]
+            break
 
     return data_json
     pass

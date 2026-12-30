@@ -14,10 +14,10 @@ main = graphics.theme_colours["main"]
 border = graphics.theme_colours["border"]    
 highlight = graphics.theme_colours["highlight"]
 
-# data = conn.get_total_Data("2026-12-10")
-# conn.write_Data_to_json(data, "Stats.json")
-with open("Stats.json", "r") as file:
-    data = json.load(file)
+data = conn.get_total_Data("2026-12-10")
+conn.write_Data_to_json(data, "Stats.json")
+# with open("Stats.json", "r") as file:
+#     data = json.load(file)
 
 #region uiworking
 
@@ -33,11 +33,13 @@ mainlayout = QVBoxLayout()
 topbox = QHBoxLayout()
 bottombox = QHBoxLayout()
 
+print(data["rank"])
+
 # TOP SECTION OF WIDGET
 topbox.setContentsMargins(0,0,0,0)
 topbox.setSpacing(0)
 topbox.setAlignment(Qt.AlignmentFlag.AlignCenter)
-timelabel = graphics.HeadBox("00h 00min", 10000,  75, 35, 800)
+timelabel = graphics.HeadBox("00h 00min", data["rank"],  75, 35, 800)
 topbox.addWidget(timelabel)
 
 #BOTTOM SECTION OF WIDGET
