@@ -117,7 +117,6 @@ def get_total_Data(todays_Date: str):
 
     # Rank fetcher
     hackatimedata = get_Data_from_hackatime("rank")
-    write_Data_to_json(hackatimedata, "temp.json")
     for rankdat in hackatimedata["entries"]:
         if rankdat["user"]["username"] == username:
             data_json["rank"] = rankdat["rank"]

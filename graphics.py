@@ -12,7 +12,7 @@ theme_colours = {
 
 
 class HeadBox(QWidget):
-    def __init__(self, text_label:str, rank: int, sizey: int, font: int = 25, weight: int = 400):
+    def __init__(self, text_label:str, sizey: int, font: int = 25, weight: int = 400):
         super().__init__()
 
         self.setStyleSheet(f"""
@@ -25,7 +25,7 @@ class HeadBox(QWidget):
         self.boxlayout = QHBoxLayout(self)
         self.boxlayout.setContentsMargins(2,2,2,2)
 
-        self.title = QLabel("Today: " + text_label + " | Rank: " + str(rank))
+        self.title = QLabel(text_label)
         self.title.setStyleSheet(f"font-size: {font}px; font-weight: {weight}; border-radius: 5px; color: " + theme_colours["highlight"] + ";")
         self.title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
@@ -35,8 +35,10 @@ class HeadBox(QWidget):
         pass
 
 class list_widget(QWidget):
+    toptext = ""
     def __init__(self, data: dict, topbar_text: str):
         super().__init__()
+        self.toptext = topbar_text
 
         self.listbg = QWidget(self)
         self.listbg.setObjectName("gridborder")
@@ -49,9 +51,9 @@ class list_widget(QWidget):
         self.listlayout = QGridLayout(self)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
 
-        title = QLabel(topbar_text)
-        title.setStyleSheet(f"font-size: 20px; color:" + theme_colours['highlight'] + "; font-weight: 600;")
-        self.listlayout.addWidget(title, 0, 0, 1, 2, Qt.AlignmentFlag.AlignCenter)
+        self.title = QLabel(self.toptext)
+        self.title.setStyleSheet(f"font-size: 20px; color:" + theme_colours['highlight'] + "; font-weight: 600;")
+        self.listlayout.addWidget(self.title, 0, 0, 1, 2, Qt.AlignmentFlag.AlignCenter)
         self.listlayout.setColumnStretch(0, 2.5)
         self.listlayout.setColumnStretch(1, 1.5)
 
@@ -67,3 +69,9 @@ class list_widget(QWidget):
         listarrangement.addWidget(self)
         self.setLayout(listarrangement)
         pass
+
+    def update_info(self, data : dict):
+        self.title.setText(self.toptext)
+        for index, (key, value) in enumerate(data.items()):
+            self.listlayout.addWidget(QLabel(key), index + 1, 0)
+            self.listlayout.addWidget(QLabel(value), index + 1, 1, Qt.AlignmentFlag.AlignRight)
