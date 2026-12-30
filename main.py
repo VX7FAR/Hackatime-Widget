@@ -1,15 +1,18 @@
 import sys
 import json
 from dataclasses import dataclass
-
+import windows_stuff as wind
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout
 import graphics
 import data_n_conn as conn
 
+wind.store_credentials()
+# conn.reload_cred()
 frame_Delay_ms = 10000
 
 def event_func():
+    conn.reload_cred()
     data = conn.get_total_Data(todays_Date)
     timelabel.title.setText("#" + str(data["rank"]) + " | Today: " + str(data["total_hours"]) + "h " + str(data["total_minutes"]) + "m")
     if data["data_Fetched"] == "false":

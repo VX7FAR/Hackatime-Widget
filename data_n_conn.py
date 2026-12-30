@@ -1,12 +1,14 @@
 import http.client
 import json
 import datetime
+import keyring
 
-username = "VEX7FAR"
 
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
     fetch_path = ""
-    api = open("api.txt", "r").readline()
+    username = keyring.get_password("HackatimeExtension", "username")
+    api = keyring.get_password("HackatimeExtension", "api")
+    # api = open("api.txt", "r").readline()
 
     match to_fetch:
         case "user_data":
