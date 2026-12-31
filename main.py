@@ -8,11 +8,9 @@ import graphics
 import data_n_conn as conn
 
 wind.store_credentials()
-# conn.reload_cred()
 frame_Delay_ms = 10000
 
 def event_func():
-    conn.reload_cred()
     data = conn.get_total_Data(todays_Date)
     timelabel.title.setText("#" + str(data["rank"]) + " | Today: " + str(data["total_hours"]) + "h " + str(data["total_minutes"]) + "m")
     if data["data_Fetched"] == "false":
@@ -20,7 +18,6 @@ def event_func():
     box1.update_info(data["projects"])
     box2.update_info(data["languages"])
     pass
-
 timer = QTimer()
 todays_Date = conn.fetch_today_date()
 
@@ -29,10 +26,16 @@ main = graphics.theme_colours["main"]
 border = graphics.theme_colours["border"]    
 highlight = graphics.theme_colours["highlight"]
 
-data = conn.get_total_Data(todays_Date)
+# data = conn.get_total_Data(todays_Date)
 # conn.write_Data_to_json(data, "Stats.json")
-# with open("Stats.json", "r") as file:
-#     data = json.load(file)
+with open("Stats.json", "r") as file:
+    data = json.load(file)
+
+#region systemtray
+
+
+#endregion
+
 
 #region uiworking
 
@@ -48,6 +51,7 @@ mainlayout = QVBoxLayout()
 topbox = QHBoxLayout()
 bottombox = QHBoxLayout()
 
+tray = wind.systemtray()
 
 # TOP SECTION OF WIDGET
 topbox.setContentsMargins(0,0,0,0)
@@ -77,6 +81,8 @@ window.show()
 
 timer.timeout.connect(event_func)
 timer.start(frame_Delay_ms)
+
+tray.setactive()
 
 app.exit(app.exec())
 
