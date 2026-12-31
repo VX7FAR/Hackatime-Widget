@@ -7,8 +7,16 @@ from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxL
 import graphics
 import data_n_conn as conn
 
+bg = graphics.theme_colours["bg"]  
+main = graphics.theme_colours["main"]
+border = graphics.theme_colours["border"]    
+highlight = graphics.theme_colours["highlight"]
 wind.store_credentials()
 frame_Delay_ms = 10000
+todays_Date = conn.fetch_today_date()
+app = QApplication(sys.argv)
+
+
 
 def event_func():
     data = conn.get_total_Data(todays_Date)
@@ -19,12 +27,7 @@ def event_func():
     box2.update_info(data["languages"])
     pass
 timer = QTimer()
-todays_Date = conn.fetch_today_date()
 
-bg = graphics.theme_colours["bg"]  
-main = graphics.theme_colours["main"]
-border = graphics.theme_colours["border"]    
-highlight = graphics.theme_colours["highlight"]
 
 # data = conn.get_total_Data(todays_Date)
 # conn.write_Data_to_json(data, "Stats.json")
@@ -33,13 +36,19 @@ with open("Stats.json", "r") as file:
 
 #region systemtray
 
+tray = wind.systemtray(setting_window)
+settings = graphics.InputBar()
+def setting_window():
+    settings.show()
+
+tray.setactive()
 
 #endregion
 
 
 #region uiworking
 
-app = QApplication(sys.argv)
+
 
 window = QWidget()
 window.setWindowFlag(Qt.WindowType.FramelessWindowHint)
@@ -51,7 +60,6 @@ mainlayout = QVBoxLayout()
 topbox = QHBoxLayout()
 bottombox = QHBoxLayout()
 
-tray = wind.systemtray()
 
 # TOP SECTION OF WIDGET
 topbox.setContentsMargins(0,0,0,0)
@@ -82,8 +90,7 @@ window.show()
 timer.timeout.connect(event_func)
 timer.start(frame_Delay_ms)
 
-tray.setactive()
 
-app.exit(app.exec())
+sys.exit(app.exec())
 
 #endregion  

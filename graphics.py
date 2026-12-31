@@ -76,3 +76,16 @@ class list_widget(QWidget):
             self.listlayout.addWidget(QLabel(key), index + 1, 0)
             self.listlayout.addWidget(QLabel(value), index + 1, 1, Qt.AlignmentFlag.AlignRight)
 
+class InputBar(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.menuname = "Settings - Hackatime Widget"
+        self.label = QLabel("text")
+        self.setStyleSheet("background-color: #547851;")
+
+        self.boxlayout = QHBoxLayout(self)
+        self.boxlayout.addWidget(self.label)
+        self.setLayout(self.boxlayout)
+        # self.show()
+        
+        pass
