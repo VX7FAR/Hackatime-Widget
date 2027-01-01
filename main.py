@@ -13,18 +13,24 @@ border = graphics.theme_colours["border"]
 highlight = graphics.theme_colours["highlight"]
 wind.store_credentials()
 frame_Delay_ms = 10000
+
 todays_Date = conn.fetch_today_date()
+settings_open = False
+
 app = QApplication(sys.argv)
 
-
-
 def event_func():
+    if settings_open:
+        print("Settings open")
+        return False
     data = conn.get_total_Data(todays_Date)
     timelabel.title.setText("#" + str(data["rank"]) + " | Today: " + str(data["total_hours"]) + "h " + str(data["total_minutes"]) + "m")
     if data["data_Fetched"] == "false":
         timelabel.title.setText("INVALID API/PRIVATE ACCOUNT")
+        return False
     box1.update_info(data["projects"])
     box2.update_info(data["languages"])
+    return True
     pass
 timer = QTimer()
 
@@ -36,11 +42,21 @@ with open("Stats.json", "r") as file:
 
 #region systemtray
 
-tray = wind.systemtray(setting_window)
-settings = graphics.InputBar()
-def setting_window():
-    settings.show()
+def on_setting_close():
+    global settings_open
+    settings_open = False
+    print("Setting closed")
 
+def setting_window():
+    global settings_open
+    settings_open = True
+
+    settings.show()
+    print("Settings open")
+
+tray = wind.systemtray(setting_window)
+settings = graphics.Settings_QWidget()
+settings.close_signal.connect(on_setting_close)
 tray.setactive()
 
 #endregion

@@ -1,7 +1,7 @@
 import sys
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QBrush, QPainter, QColor, QPen, QFontMetrics
-from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout, QSizePolicy, QGridLayout
+from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout, QSizePolicy, QGridLayout, QLineEdit, QPushButton
 
 theme_colours = {
     "bg" : "#1A1B27",
@@ -76,16 +76,55 @@ class list_widget(QWidget):
             self.listlayout.addWidget(QLabel(key), index + 1, 0)
             self.listlayout.addWidget(QLabel(value), index + 1, 1, Qt.AlignmentFlag.AlignRight)
 
-class InputBar(QWidget):
+class Settings_QWidget(QWidget):
+    close_signal = Signal()
+    api = ""
+    uname = ""
+
     def __init__(self):
         super().__init__()
-        self.menuname = "Settings - Hackatime Widget"
-        self.label = QLabel("text")
-        self.setStyleSheet("background-color: #547851;")
+        # self.setFixedSize(400, 120)
 
-        self.boxlayout = QHBoxLayout(self)
-        self.boxlayout.addWidget(self.label)
-        self.setLayout(self.boxlayout)
-        # self.show()
-        
+        self.api_bar = inputbar("ENTER API HERE")
+        self.username_bar = inputbar("ENTER USERNAME")
+
+        self.info_button = QPushButton(self)
+        self.info_button.setText("Check & Save")
+        self.info_button.setFixedWidth(350)
+
+        self.windowlayout = QVBoxLayout(self)
+
+        self.api_input_layout = QVBoxLayout(self)
+        self.api_input_layout.addWidget(self.api_bar)
+        self.api_input_layout.addWidget(self.username_bar)
+        self.api_input_layout.addWidget(self.info_button)
+
+        self.info_button.pressed.connect(self.get_info)
+
+        self.windowlayout.addLayout(self.api_input_layout)
+        self.setLayout(self.windowlayout)
         pass
+
+    def get_info(self):
+        print("API: " + self.api_bar.text_input.text())
+        print("Username: " + self.username_bar.text_input.text())
+        pass
+
+    def closeEvent(self, event):
+        self.close_signal.emit()
+        event.accept()
+
+class inputbar(QWidget):
+    def __init__(self, placeholdertext: str):
+        super().__init__()
+
+        self.text_input = QLineEdit(self)
+        self.text_input.setPlaceholderText(placeholdertext)
+        self.text_input.setFixedWidth(350)
+        # self.text_input.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+
+        self.text_input.returnPressed.connect(self.enter_pressed)
+
+
+    def enter_pressed(self):
+        print("Text is: " + self.text_input.text())
