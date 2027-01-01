@@ -1,4 +1,6 @@
-import sys
+import windows_stuff as wind
+import keyring
+import data_n_conn as conn
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QBrush, QPainter, QColor, QPen, QFontMetrics
 from PySide6.QtWidgets import QWidget, QApplication, QLabel, QHBoxLayout, QVBoxLayout, QSizePolicy, QGridLayout, QLineEdit, QPushButton
@@ -78,15 +80,18 @@ class list_widget(QWidget):
 
 class Settings_QWidget(QWidget):
     close_signal = Signal()
-    api = ""
-    uname = ""
+    api = keyring.get_password("HackatimeExtension", "api") or ""
+    uname = keyring.get_password("HackatimeExtension", "username") or ""
 
     def __init__(self):
         super().__init__()
         # self.setFixedSize(400, 120)
 
         self.api_bar = inputbar("ENTER API HERE")
+        self.api_bar.text_input.setText(self.api)
+        self.api_bar.text_input.setEchoMode(QLineEdit.EchoMode.Password)
         self.username_bar = inputbar("ENTER USERNAME")
+        self.username_bar.text_input.setText(self.uname)
 
         self.info_button = QPushButton(self)
         self.info_button.setText("Check & Save")
@@ -99,15 +104,16 @@ class Settings_QWidget(QWidget):
         self.api_input_layout.addWidget(self.username_bar)
         self.api_input_layout.addWidget(self.info_button)
 
-        self.info_button.pressed.connect(self.get_info)
+        self.info_button.pressed.connect(self.manage_Cred)
 
         self.windowlayout.addLayout(self.api_input_layout)
         self.setLayout(self.windowlayout)
         pass
 
-    def get_info(self):
-        print("API: " + self.api_bar.text_input.text())
-        print("Username: " + self.username_bar.text_input.text())
+    def manage_Cred(self):
+        self.api = self.api_bar.text_input.text()
+        self.uname = self.username_bar.text_input.text()
+        wind.store_credentials(self.uname, self.api)
         pass
 
     def closeEvent(self, event):

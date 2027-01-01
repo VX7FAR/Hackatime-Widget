@@ -11,8 +11,8 @@ bg = graphics.theme_colours["bg"]
 main = graphics.theme_colours["main"]
 border = graphics.theme_colours["border"]    
 highlight = graphics.theme_colours["highlight"]
-wind.store_credentials()
-frame_Delay_ms = 10000
+
+frame_Delay_ms = 5000
 
 todays_Date = conn.fetch_today_date()
 settings_open = False
@@ -35,10 +35,10 @@ def event_func():
 timer = QTimer()
 
 
-# data = conn.get_total_Data(todays_Date)
-# conn.write_Data_to_json(data, "Stats.json")
-with open("Stats.json", "r") as file:
-    data = json.load(file)
+data = conn.get_total_Data(todays_Date)
+conn.write_Data_to_json(data, "Stats.json")
+# with open("Stats.json", "r") as file:
+#     data = json.load(file)
 
 #region systemtray
 
@@ -46,6 +46,7 @@ def on_setting_close():
     global settings_open
     settings_open = False
     print("Setting closed")
+    event_func()
 
 def setting_window():
     global settings_open

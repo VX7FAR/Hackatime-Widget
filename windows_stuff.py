@@ -2,7 +2,6 @@ import keyring
 from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QSystemTrayIcon, QMenu, QApplication, QWidget, QLabel, QVBoxLayout
 import sys
-import graphics
 
 class systemtray(QSystemTrayIcon):
     def __init__(self, setting_func: object):
@@ -25,11 +24,11 @@ class systemtray(QSystemTrayIcon):
     def setactive(self):
         self.setContextMenu(self.menu)
 
-def store_credentials():
+def store_credentials(_username: str, api: str):
     keyring.set_password(
-        "HackatimeExtension", "username", "VEX7FAR"
+        "HackatimeExtension", "username", _username
     )
 
     keyring.set_password(
-        "HackatimeExtension", "api", open("api.txt", "r").readline()
+        "HackatimeExtension", "api", api
     )

@@ -2,6 +2,7 @@ import http.client
 import json
 import datetime
 import keyring
+import windows_stuff as wind
 
 
 def get_Data_from_hackatime(to_fetch: str, str1: str = "", str2: str = ""):
@@ -75,6 +76,28 @@ def fetch_today_date():
 def write_Data_to_json(data, filename : str = "Stats.json", ind : int = 4):
     with open(filename, "w") as file:
         json.dump(data, file, indent=ind)
+
+def verify_user(_api: str, _username: str):
+    conn = http.client.HTTPSConnection("hackatime.hackclub.com")
+    
+    headers = {
+    "Authorization": f"Bearer {_api}"
+    }
+
+    conn.request(
+        "GET", "/api/hackatime/v1/users/%7Bid%7D", headers=headers,
+    )
+
+    response = conn.getresponse()
+    fetched_data = json.loads(response.read().decode())
+    conn.close()
+
+    if "data" in fetched_data:
+        if _username == fetched_data["data"]["username"]:
+            wind.store_credentials(_username, _api)
+            return True
+
+    return False
 
 def get_total_Data(todays_Date: str):
     data_json = {
